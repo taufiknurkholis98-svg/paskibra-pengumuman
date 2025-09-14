@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Seleksi Paskibra SMK Nawa Bhakti 2025</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9fafb; margin: 0; padding: 0; }
+    header { text-align: center; padding: 20px; background: #1e3a8a; color: white; }
+    header img { width: 80px; display: block; margin: 0 auto 10px; }
+    main { max-width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h1 { font-size: 20px; color: #1e3a8a; text-align: center; }
+    input, button { padding: 10px; margin: 5px; font-size: 16px; }
+    #result { margin-top: 20px; padding: 15px; border-radius: 8px; background: #f1f5f9; }
+    .success { color: green; }
+    .cadangan { color: orange; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo PASNABHA">
+    <h2>Pengumuman Seleksi Paskibra SMK Nawa Bhakti Kebumen</h2>
+    <p>Menuju LKBB Jatidiri 4 Wonogiri Tahun 2025</p>
+  </header>
+  <main>
+    <h1>Cek Hasil Seleksi</h1>
+    <p>Masukkan Nomor Urut Anda:</p>
+    <input type="number" id="nomor" placeholder="Contoh: 1" min="1" max="19">
+    <button onclick="cekHasil()">Lihat Hasil</button>
+
+    <div id="result"></div>
+
+    <section style="margin-top: 30px;">
+      <h2>Catatan Penting</h2>
+      <p><strong>Latihan Perdana:</strong></p>
+      <ul>
+        <li>Hari/Tanggal: Sabtu, 20 September 2025</li>
+        <li>Waktu: Pukul 08.00 WIB – selesai</li>
+        <li>Tempat: Lapangan SMK Nawa Bhakti Kebumen</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    async function cekHasil() {
+      const nomor = document.getElementById('nomor').value;
+      const res = await fetch('data.json');
+      const data = await res.json();
+      const siswa = data.find(s => s.no == nomor);
+      const resultDiv = document.getElementById('result');
+
+      if (!siswa) {
+        resultDiv.innerHTML = '<p class="error">Nomor urut tidak ditemukan.</p>';
+        return;
+      }
+
+      let message = `<p><strong>Nama:</strong> ${siswa.nama}</p>
+                     <p><strong>Kelas:</strong> ${siswa.kelas}</p>
+                     <p><strong>Jabatan:</strong> ${siswa.jabatan}</p>
+                     <p><strong>Keterangan:</strong> ${siswa.keterangan}</p>`;
+
+      if (siswa.keterangan === "TERPILIH") {
+        message += `<p class="success">🎉 Selamat! Anda terpilih menjadi bagian dari Pasukan Paskibra SMK Nawa Bhakti Kebumen 2025.</p>`;
+      } else if (siswa.keterangan === "CADANGAN") {
+        message += `<p class="cadangan">💡 Anda terpilih sebagai <strong>Cadangan</strong>. Jangan berkecil hati, tetap semangat berlatih karena kesempatan selalu ada!</p>`;
+      }
+
+      resultDiv.innerHTML = message;
+    }
+  </script>
+</body>
+</html>
